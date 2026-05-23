@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FinSpire Planner System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #ffe; }
+    h1 { text-align: center; }
+    .menu { margin-top: 15px; }
+    input { margin: 5px; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h1>FinSpire Planner System (Ongoing)</h1>
+  <p>Plan monthly expenses and savings.</p>
+  <div class="menu">
+    <label>Expense Name: <input type="text" id="expenseName"></label><br>
+    <label>Amount: <input type="number" id="expenseAmount"></label><br>
+    <button onclick="addExpense()">Add Expense</button>
+  </div>
+  <ul id="expenseList"></ul>
+  <p id="totalExpense"></p>
+
+  <script>
+    let total = 0;
+    function addExpense() {
+      const name = document.getElementById('expenseName').value;
+      const amount = parseFloat(document.getElementById('expenseAmount').value);
+      if(name && amount) {
+        const li = document.createElement('li');
+        li.textContent = `${name}: ${amount} BDT`;
+        document.getElementById('expenseList').appendChild(li);
+        total += amount;
+        document.getElementById('totalExpense').innerText = `Total Expenses: ${total} BDT`;
+      }
+    }
+  </script>
+</body>
+</html>
